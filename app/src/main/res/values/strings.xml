@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">FormFit</string>
+    <string name="tagline">Train smarter, look sharper</string>
+    <string name="app_version">1.0.0</string>
+</resources>

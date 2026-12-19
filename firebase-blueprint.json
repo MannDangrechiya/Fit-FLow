@@ -1,0 +1,95 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Per-user FormFit preferences and body recomposition profile (no PII stored in Firestore).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching path owner." },
+        "activePlanId": { "type": "string", "description": "Currently selected training plan ID." },
+        "heightCm": { "type": "number", "description": "User height in centimeters." },
+        "shoulderWidthCm": { "type": "number", "description": "Shoulder circumference/width measurement in cm." },
+        "hipWidthCm": { "type": "number", "description": "Hip measurement in cm." },
+        "useKg": { "type": "boolean", "description": "True for metric kg/cm, false for imperial lb/ft." },
+        "sensitiveJoints": { "type": "array", "description": "List of flagged JointId enum names (max 8)." },
+        "bookmarkedIds": { "type": "array", "description": "List of bookmarked exercise IDs (max 100)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Immutable creation timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "activePlanId", "heightCm", "useKg", "createdAt", "updatedAt"]
+    },
+    "WorkoutLog": {
+      "title": "WorkoutLog",
+      "description": "Completed workout or yoga flow session log.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "routineName": { "type": "string", "description": "Workout or yoga flow title." },
+        "durationSeconds": { "type": "integer", "description": "Total elapsed seconds." },
+        "setsCompleted": { "type": "integer", "description": "Number of sets or poses completed." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Completion timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "routineName", "durationSeconds", "setsCompleted", "createdAt"]
+    },
+    "PersonalRecord": {
+      "title": "PersonalRecord",
+      "description": "Best logged set for an exercise.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "exerciseId": { "type": "string", "description": "Catalog exercise ID matching document ID." },
+        "bestWeightKg": { "type": "number", "description": "Best lifted weight in kg (0 for bodyweight)." },
+        "bestReps": { "type": "integer", "description": "Best repetitions achieved." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last PR update timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "exerciseId", "bestWeightKg", "bestReps", "updatedAt"]
+    },
+    "CustomRoutine": {
+      "title": "CustomRoutine",
+      "description": "User-authored custom workout routine.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "name": { "type": "string", "description": "Routine display name." },
+        "exerciseIds": { "type": "array", "description": "Ordered list of exercise IDs (1..30)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Update timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "name", "exerciseIds", "createdAt", "updatedAt"]
+    },
+    "WeightEntry": {
+      "title": "WeightEntry",
+      "description": "Logged body weight measurement.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "weightKg": { "type": "number", "description": "Body weight in kg." },
+        "label": { "type": "string", "description": "Short day/date label." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Entry timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "weightKg", "label", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private FormFit profile and preferences document owned by userId."
+    },
+    "/users/{userId}/workouts/{workoutId}": {
+      "schema": { "$ref": "#/entities/WorkoutLog" },
+      "description": "Per-user workout and yoga session logs."
+    },
+    "/users/{userId}/personalRecords/{exerciseId}": {
+      "schema": { "$ref": "#/entities/PersonalRecord" },
+      "description": "Per-user personal records keyed by exerciseId."
+    },
+    "/users/{userId}/customRoutines/{routineId}": {
+      "schema": { "$ref": "#/entities/CustomRoutine" },
+      "description": "Per-user custom training routines."
+    },
+    "/users/{userId}/weights/{weightId}": {
+      "schema": { "$ref": "#/entities/WeightEntry" },
+      "description": "Per-user body weight history entries."
+    }
+  }
+}

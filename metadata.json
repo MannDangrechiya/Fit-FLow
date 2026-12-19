@@ -1,0 +1,6 @@
+{
+  "name": "FormFit",
+  "description": "Personal V-taper body recomposition exercise app with animated form coaching, voice cues, workout player, and body-ratio tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
