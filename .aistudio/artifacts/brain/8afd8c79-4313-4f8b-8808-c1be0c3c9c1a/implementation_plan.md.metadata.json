@@ -1,6 +1,0 @@
-{
-  "summary": "Comprehensive end-to-end architecture and phase-wise expansion plan for FormFit: interactive 2D/3D muscle tension & joint-stress visualization engine, GLB/MP4 media loader, full-body multi-plan exercise library, dedicated Yoga section with live breath pacing, and Firebase Google Sign-In + Firestore cloud user management. Prioritizes Phase 1 (muscle highlight engine + Yoga) per user confirmation.",
-  "updatedAt": "2026-12-19T17:51:12.909685424Z",
-  "requestFeedback": true,
-  "userFacing": true
-}
